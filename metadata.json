@@ -1,0 +1,6 @@
+{
+  "name": "CAHMAC — Cabinet HSEQ Management Consulting",
+  "description": "Site officiel du Cabinet HSEQ Management Consulting SUARL (CAHMAC) : formations spécialisées, assistance technique, conseil QHSE, certification ISO et inspection industrielle au Gabon et en Afrique Centrale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
