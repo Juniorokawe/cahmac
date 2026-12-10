@@ -957,6 +957,8 @@ const EN_CONTENT: LocalizedContent = {
         },
         { ...TEAM_MEMBERS[12], role: 'Assistant Inspector & Sales Representative' },
         { ...TEAM_MEMBERS[13], role: 'QHSE Assistant & Trainer' },
+        { ...TEAM_MEMBERS[14], role: 'Administrative & Commercial Assistant' },
+        { ...TEAM_MEMBERS[15], role: 'QHSE & Training Assistant' },
       ],
     },
   },

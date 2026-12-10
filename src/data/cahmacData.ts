@@ -677,35 +677,35 @@ export const PARTNERS: PartnerItem[] = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'antoine-guitzombi',
-    name: 'Antoine Guitzombi',
+    name: 'GUITZOMBI antoine',
     role: 'Fondateur',
     city: 'Libreville',
     image: '/assets/aistudio/ANTOINE_GUITZOMBI__fondateur_dbc3f290.jpg',
   },
   {
     id: 'paulin-oyame',
-    name: 'Paulin Oyame',
+    name: 'OYAME paulin',
     role: 'Manager Général',
     city: 'Libreville',
     image: '/assets/aistudio/PAULIN_OYAME_manager_g_n_ral_619aac02.jpg',
   },
   {
     id: 'jules-francis-imalet',
-    name: 'Jules Francis IMALET',
+    name: 'IMALET jules francis',
     role: 'Responsable Administratif et Financier · CAHMAC Siège',
     city: 'Libreville',
     image: '/assets/aistudio/Jules_Francis_IMALET_e83246c1.jpeg',
   },
   {
     id: 'landry-edou-toung',
-    name: 'Landry Edou Toung',
+    name: 'EDOU TOUNG landry',
     role: 'Responsable QHSE & Formations',
     city: 'Libreville',
     image: '/assets/aistudio/LANDRY_EDOU_TOUNG_Responsable_QHSE_et_formations_4f76d7e9.jpg',
   },
   {
     id: 'gwen-darren-nkolo',
-    name: 'Gwen Darren Nkolo',
+    name: 'NKOLO gwen darren',
     role: 'Responsable Inspection & Chef d’Agence par intérim',
     city: 'Port-Gentil',
     image:
@@ -713,7 +713,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'bernard-gage-pangou',
-    name: 'Pangou Koussou Nzengui Bernard Gage',
+    name: 'PANGOU KOUSSOU NZENGUI bernard gage',
     role: 'Chef d’Agence',
     city: 'Franceville',
     image:
@@ -721,7 +721,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'brendaly-mbenangoye',
-    name: 'Brendaly Mbenangoye Limbila',
+    name: 'MBENANGOYE LIMBILA brendaly',
     role: 'Formatrice & Chef d’Agence par intérim',
     city: 'Moanda',
     image:
@@ -729,28 +729,28 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'wilma-ndombonangoye',
-    name: 'Wilma Ndombonangoye Matsou',
+    name: 'NDOMBONANGOYE MATSOU wilma',
     role: 'Inspecteur',
     city: 'Moanda',
     image: '/assets/aistudio/NDOMBONANGOYE_MATSOU_Wilma_inspecteur_f2f394a0.jpg',
   },
   {
     id: 'wendy-sysley-tigatsia',
-    name: 'Wendy Sysley Tigatsia',
+    name: 'TIGATSIA wendy sysley',
     role: 'Assistante de Direction',
     city: 'Libreville',
     image: '/assets/aistudio/TIGATSIA_WENDY_SYSLEY_Assistante_de_direction_Libreville_7dd21898.jpg',
   },
   {
     id: 'mariama-koumba',
-    name: 'Mariama Koumba',
+    name: 'KOUMBA mariama',
     role: 'Assistante RH & HSE',
     city: 'Libreville',
     image: '/assets/aistudio/KOUMBA_mariama_assistante_RH___HSE_Libreville_9915cded.jpg',
   },
   {
     id: 'yves-stephane-atsame',
-    name: 'Yves Stéphane Atsame Zeh Ekome',
+    name: 'ATSAME ZEH EKOME yves stéphane',
     role: 'Assistant QHSE',
     city: 'Libreville',
     image:
@@ -758,7 +758,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'syndi-francia-moubeyi',
-    name: 'Syndi Francia Moubeyi Boussougou',
+    name: 'MOUBEYI BOUSSOUGOU syndi francia',
     role: 'Secrétaire Technique Inspection & Chargée de la Formation',
     city: 'Libreville',
     image:
@@ -766,7 +766,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'lucia-grace-moussirou',
-    name: 'Lucia Grace Moussirou',
+    name: 'MOUSSIROU lucia grace',
     role: 'Inspectrice Assistante & Agent Commercial',
     city: 'Libreville',
     image:
@@ -774,10 +774,25 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'gloire-jeannette-ndzienghe',
-    name: 'Gloire Jeannette Ndzienghe',
+    name: 'NDZIENGHE gloire jeannette',
     role: 'Assistante QHSE & Formatrice',
     city: 'Franceville',
     image:
       '/assets/aistudio/NDZIENGHE_Gloire_Jeannette_Assistante_QHSE_et_formatrice_agence_de_Franceville_01845af3.jpg',
+  },
+  {
+    id: 'lyse-zincia-magotsi-nzamba',
+    name: 'MAGOTSI NZAMBA lyse zincia',
+    role: 'Assistante Administrative et Commerciale',
+    city: 'Port-Gentil',
+    image: '/assets/aistudio/MAGOTSI_NZAMBA_Lyse_Zincia_35e1903c.jpg',
+  },
+  {
+    id: 'josee-epassaga',
+    name: 'EPASSAGA josée',
+    role: 'Assistante QHSE & Formation',
+    city: 'Libreville',
+    image:
+      '/assets/aistudio/EPASSAGA_Jos_e__assistante_QHSE_et_formation_Libreville_2bcbf331.jpeg',
   },
 ];
