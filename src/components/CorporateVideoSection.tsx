@@ -45,54 +45,63 @@ export function CorporateVideoSection({
   const [duration, setDuration] = useState<number>(CORPORATE_VIDEO.durationSeconds);
   const [hasStarted, setHasStarted] = useState(false);
 
-  // Scroll-triggered luxury GSAP reveal
+  // Scroll-triggered luxury GSAP reveal (never leaves below-video area blank on mobile)
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
       gsap.from('.video-header-reveal', {
-        y: 26,
+        y: 20,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.09,
+        duration: 0.6,
+        stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
+          start: 'top 94%',
           once: true,
+          invalidateOnRefresh: true,
+          fastScrollEnd: true,
         },
       });
 
       if (frameWrapperRef.current) {
         gsap.fromTo(
           frameWrapperRef.current,
-          { y: 30, scale: 0.96, opacity: 0.2 },
+          { y: 20, scale: 0.98, opacity: 0.4 },
           {
             y: 0,
             scale: 1,
             opacity: 1,
-            duration: 0.9,
+            duration: 0.7,
             ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: frameWrapperRef.current,
-              start: 'top 84%',
+              start: 'top 95%',
               once: true,
+              invalidateOnRefresh: true,
+              fastScrollEnd: true,
             },
           }
         );
       }
 
       gsap.from('.video-chapter-card', {
-        y: 20,
+        y: 14,
         opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
+        duration: 0.45,
+        stagger: 0.06,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger: '.video-chapters-grid',
-          start: 'top 88%',
+          trigger: frameWrapperRef.current || '.video-chapters-grid',
+          start: 'top 95%',
           once: true,
+          invalidateOnRefresh: true,
+          fastScrollEnd: true,
         },
       });
     }, sectionRef);
@@ -216,11 +225,11 @@ export function CorporateVideoSection({
       id="film-institutionnel"
       ref={sectionRef}
       aria-labelledby="video-showcase-heading"
-      className="relative py-12 sm:py-16 bg-[#EBF2EE] dark:bg-[#0E1612] border-t border-[#0C1912]/10 dark:border-white/12 transition-colors duration-300"
+      className="relative pt-8 pb-6 sm:py-14 bg-[#EBF2EE] dark:bg-[#0E1612] border-t border-[#0C1912]/10 dark:border-white/12 transition-colors duration-300"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
         {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-5 sm:mb-8">
           <div className="max-w-2xl">
             <p className="video-header-reveal inline-flex items-center gap-2 text-sm font-semibold text-[#047857] dark:text-[#10B981] tracking-wide mb-2">
               <Film className="w-4 h-4" aria-hidden="true" />
@@ -272,7 +281,7 @@ export function CorporateVideoSection({
             {!isPlaying && (
               <div
                 onClick={togglePlay}
-                className={`absolute inset-0 flex flex-col items-center justify-center p-6 text-center cursor-pointer transition-opacity duration-300 ${
+                className={`absolute inset-0 flex flex-col items-center justify-center p-3 pb-14 sm:p-6 sm:pb-6 text-center cursor-pointer transition-opacity duration-300 ${
                   hasStarted
                     ? 'bg-[#090D0B]/45 backdrop-blur-[2px]'
                     : 'bg-gradient-to-t from-[#090D0B]/90 via-[#090D0B]/55 to-[#090D0B]/35'
@@ -285,19 +294,19 @@ export function CorporateVideoSection({
                     togglePlay();
                   }}
                   aria-label={copy.playButtonLabel}
-                  className="group/play relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#10B981] hover:bg-[#34D399] text-[#06110B] flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.45)] transition-transform duration-300 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#10B981]/50"
+                  className="group/play relative w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-[#10B981] hover:bg-[#34D399] text-[#06110B] flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.45)] transition-transform duration-300 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#10B981]/50"
                 >
-                  <Play className="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" aria-hidden="true" />
+                  <Play className="w-5 h-5 sm:w-8 sm:h-8 ml-0.5 sm:ml-1 fill-current" aria-hidden="true" />
                 </button>
 
-                <div className="mt-5 max-w-xl">
-                  <p className="font-mono text-xs sm:text-sm text-[#34D399] tracking-wide tabular-nums">
+                <div className="mt-2 sm:mt-5 max-w-xl">
+                  <p className="font-mono text-[11px] sm:text-sm text-[#34D399] tracking-wide tabular-nums">
                     <span className="uppercase italic">CAHMAC</span> · {copy.badgeDuration}
                   </p>
-                  <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-bold text-[#F3F7F4]">
+                  <h3 className="mt-0.5 sm:mt-1.5 font-display text-base sm:text-2xl font-bold text-[#F3F7F4] leading-tight">
                     <BrandNameText text={copy.overlayTitle} />
                   </h3>
-                  <p className="mt-1 text-sm sm:text-base text-[#D6E1DB]">
+                  <p className="hidden sm:block mt-1 text-sm sm:text-base text-[#D6E1DB]">
                     {copy.overlaySubtitle}
                   </p>
                 </div>
@@ -402,7 +411,7 @@ export function CorporateVideoSection({
         </div>
 
         {/* 4 Interactive Timeline Chapter Selectors */}
-        <div className="video-chapters-grid mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="video-chapters-grid mt-3 sm:mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {copy.chapters.map((chapter, idx) => {
             const isActive = idx === activeChapterIndex && (hasStarted || currentTime > 0);
             return (
@@ -410,24 +419,24 @@ export function CorporateVideoSection({
                 key={chapter.index}
                 type="button"
                 onClick={() => handleJumpToChapter(chapter.timeSeconds)}
-                className={`video-chapter-card text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+                className={`video-chapter-card text-left p-3 sm:p-4 rounded-xl border transition-colors duration-200 cursor-pointer flex flex-col justify-between ${
                   isActive
                     ? 'bg-[#ECFDF5] dark:bg-[#1B3126] border-[#059669]/60 dark:border-[#10B981]/60'
-                    : 'bg-white dark:bg-[#1A2821] border-[#0C1912]/10 dark:border-white/12 hover:border-[#059669]/45 dark:hover:border-[#10B981]/45 hover:-translate-y-0.5'
+                    : 'bg-white dark:bg-[#1A2821] border-[#0C1912]/10 dark:border-white/12 hover:border-[#059669]/45 dark:hover:border-[#10B981]/45'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono tabular-nums mb-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-mono tabular-nums mb-1 sm:mb-1.5">
                     <span className="text-[#047857] dark:text-[#10B981] font-semibold">
                       {copy.chapterPrefix} {chapter.index}
                     </span>
                     <span className="text-black dark:text-[#A2B3AA]">{chapter.timeLabel}</span>
                   </div>
-                  <p className="font-display text-base sm:text-lg font-bold text-black dark:text-[#F3F7F4]">
+                  <p className="font-display text-sm sm:text-lg font-bold text-black dark:text-[#F3F7F4] leading-snug">
                     {chapter.title}
                   </p>
                 </div>
-                <p className="mt-1.5 text-sm text-black dark:text-[#A2B3AA] leading-snug">
+                <p className="hidden sm:block mt-1.5 text-sm text-black dark:text-[#A2B3AA] leading-snug">
                   {chapter.detail}
                 </p>
               </button>

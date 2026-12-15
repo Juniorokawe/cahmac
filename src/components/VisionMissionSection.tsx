@@ -41,28 +41,34 @@ export function VisionMissionSection({ copy, legalName }: VisionMissionSectionPr
 
     const ctx = gsap.context(() => {
       gsap.from('.vm-reveal', {
-        y: 28,
+        y: 22,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
+        duration: 0.65,
+        stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 78%',
+          start: 'top 95%',
           once: true,
+          invalidateOnRefresh: true,
+          fastScrollEnd: true,
         },
       });
 
       gsap.from('.vm-value-card', {
-        y: 24,
+        y: 20,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.1,
+        duration: 0.6,
+        stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: '.vm-values-grid',
-          start: 'top 82%',
+          start: 'top 95%',
           once: true,
+          invalidateOnRefresh: true,
+          fastScrollEnd: true,
         },
       });
     }, sectionRef);
@@ -74,7 +80,7 @@ export function VisionMissionSection({ copy, legalName }: VisionMissionSectionPr
     <section
       id="a-propos"
       ref={sectionRef}
-      className="relative py-12 sm:py-16 bg-[#F7FAF8] dark:bg-[#121C17] border-t border-[#0C1912]/10 dark:border-white/12 transition-colors duration-300"
+      className="relative pt-7 pb-12 sm:py-16 bg-[#F7FAF8] dark:bg-[#121C17] border-t border-[#0C1912]/10 dark:border-white/12 transition-colors duration-300"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
         {/* Top Asymmetric Narrative: Who we are + Real CAHMAC Field Photos */}
