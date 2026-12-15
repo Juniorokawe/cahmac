@@ -239,10 +239,9 @@ export function TeamCarousel3D({ copy }: TeamCarousel3DProps) {
                 : 'text-black dark:text-[#A2B3AA] hover:text-[#047857] dark:hover:text-[#F3F7F4] hover:bg-[#0C1912]/5 dark:hover:bg-white/5'
             }`}
           >
-            {copy.allCitiesLabel} ({copy.members.length})
+            {copy.allCitiesLabel}
           </button>
           {CITIES.map((city) => {
-            const count = copy.members.filter((m) => m.city === city).length;
             const isActive = cityFilter === city;
             return (
               <button
@@ -255,7 +254,7 @@ export function TeamCarousel3D({ copy }: TeamCarousel3DProps) {
                     : 'text-black dark:text-[#A2B3AA] hover:text-[#047857] dark:hover:text-[#F3F7F4] hover:bg-[#0C1912]/5 dark:hover:bg-white/5'
                 }`}
               >
-                {city} ({count})
+                {city}
               </button>
             );
           })}
@@ -363,7 +362,7 @@ export function TeamCarousel3D({ copy }: TeamCarousel3DProps) {
           {/* Active Member Summary Readout */}
           <div className="flex items-center gap-3 text-sm sm:text-base">
             <span className="font-mono text-[#047857] dark:text-[#10B981] tabular-nums">
-              {String(safeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              {String(safeIndex + 1).padStart(2, '0')}
             </span>
             <span className="text-black dark:text-[#6E8177]">·</span>
             <span className="font-semibold text-black dark:text-[#F3F7F4] truncate max-w-[220px] sm:max-w-xs">
