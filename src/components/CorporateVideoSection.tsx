@@ -50,6 +50,8 @@ export function CorporateVideoSection({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
       gsap.from('.video-header-reveal', {
         y: 20,
@@ -89,24 +91,29 @@ export function CorporateVideoSection({
         );
       }
 
-      gsap.from('.video-chapter-card', {
-        y: 14,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.06,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: frameWrapperRef.current || '.video-chapters-grid',
-          start: 'top 95%',
-          once: true,
-          invalidateOnRefresh: true,
-          fastScrollEnd: true,
-        },
+      mm.add('(max-width: 767px)', () => {
+        gsap.from('.video-chapter-card', {
+          y: 14,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: frameWrapperRef.current || '.video-chapters-grid',
+            start: 'top 95%',
+            once: true,
+            invalidateOnRefresh: true,
+            fastScrollEnd: true,
+          },
+        });
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   // Respond to external play request (e.g. clicking "Film CAHMAC" from Hero)
@@ -410,8 +417,8 @@ export function CorporateVideoSection({
           </div>
         </div>
 
-        {/* 4 Interactive Timeline Chapter Selectors */}
-        <div className="video-chapters-grid mt-3 sm:mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        {/* 4 Interactive Timeline Chapter Selectors (Mobile only) */}
+        <div className="video-chapters-grid mt-3 grid md:hidden grid-cols-2 gap-2.5">
           {copy.chapters.map((chapter, idx) => {
             const isActive = idx === activeChapterIndex && (hasStarted || currentTime > 0);
             return (
