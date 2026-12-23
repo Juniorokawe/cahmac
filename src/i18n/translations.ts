@@ -229,14 +229,38 @@ export interface LocalizedContent {
     kicker: string;
     headline: string;
     subtitle: string;
+    step1Title: string;
+    step1Subtitle: string;
+    step2Title: string;
+    step2Subtitle: string;
+    stepLabel: string;
+    clientTypeLabel: string;
+    clientTypes: {
+      company: string;
+      companyHint: string;
+      individual: string;
+      individualHint: string;
+    };
     stepAgency: string;
+    headquartersBadge: string;
     directLine: string;
+    directLineHint: string;
     stepDomains: string;
+    individualFocusHint: string;
+    showOtherDomains: string;
+    hideOtherDomains: string;
+    customNeedOption: string;
     selectedCountSuffix: string;
+    nextStepCta: string;
+    backStepCta: string;
+    editSelection: string;
+    optionalTag: string;
     companyLabel: string;
     companyPlaceholder: string;
     nameLabel: string;
     namePlaceholder: string;
+    individualNameLabel: string;
+    individualNamePlaceholder: string;
     emailLabel: string;
     emailPlaceholder: string;
     phoneLabel: string;
@@ -245,8 +269,10 @@ export interface LocalizedContent {
     otherSector: string;
     volumeLabel: string;
     volumes: string[];
+    individualVolumeLabel: string;
     detailsLabel: string;
     detailsPlaceholder: string;
+    individualDetailsPlaceholder: string;
     submitPrefix: string;
     errors: {
       company: string;
@@ -267,6 +293,7 @@ export interface LocalizedContent {
       customNeed: string;
       summaryLabels: {
         ref: string;
+        profile: string;
         agency: string;
         company: string;
         contact: string;
@@ -606,57 +633,85 @@ const FR_CONTENT: LocalizedContent = {
     partners: PARTNERS,
   },
   quote: {
-    kicker: 'Demande de Devis Multi-Agences',
-    headline: 'Planifions votre prochaine mission QHSE ou session de formation.',
+    kicker: 'Demande de Devis Rapide',
+    headline: 'Obtenez votre proposition QHSE en 2 étapes.',
     subtitle:
-      'Choisissez l’agence gabonaise la plus proche de votre site d’opération, ajustez vos domaines d’expertise et recevez une proposition technique adaptée.',
-    stepAgency: '1. Agence destinataire',
-    directLine: 'Ligne directe',
-    stepDomains: '2. Domaines d’expertise & formations souhaités',
+      'Choisissez votre besoin et votre agence, puis laissez vos coordonnées. Notre équipe prépare votre dossier sans engagement.',
+    step1Title: 'Votre besoin',
+    step1Subtitle: 'Profil, agence et prestations souhaitées',
+    step2Title: 'Vos coordonnées',
+    step2Subtitle: 'Pour vous transmettre le devis rapidement',
+    stepLabel: 'Étape',
+    clientTypeLabel: 'Vous êtes',
+    clientTypes: {
+      company: 'Entreprise / Organisation',
+      companyHint: 'Formations équipes, audits, ISO, inspections',
+      individual: 'Particulier',
+      individualHint: 'Formation initiale QHSE',
+    },
+    stepAgency: 'Agence la plus proche',
+    headquartersBadge: 'Siège',
+    directLine: 'Besoin d’une réponse immédiate ?',
+    directLineHint: 'Appelez ou écrivez directement à notre équipe commerciale.',
+    stepDomains: 'Que souhaitez-vous ?',
+    individualFocusHint:
+      'La Formation initiale QHSE est présélectionnée pour les particuliers et jeunes diplômés.',
+    showOtherDomains: 'Ajouter une autre formation ou prestation',
+    hideOtherDomains: 'Masquer les autres prestations',
+    customNeedOption: 'Autre besoin / Je souhaite être conseillé',
     selectedCountSuffix: 'sélectionné(s)',
-    companyLabel: 'Entreprise / Organisation / Particulier *',
-    companyPlaceholder: 'Ex. Particulier, COMILOG, SOGARA, BTP...',
-    nameLabel: 'Nom & Fonction du demandeur *',
-    namePlaceholder: 'Ex. Responsable QHSE ou Particulier',
-    emailLabel: 'E-mail professionnel *',
-    emailPlaceholder: 'contact@entreprise.ga',
+    nextStepCta: 'Continuer vers mes coordonnées',
+    backStepCta: 'Retour',
+    editSelection: 'Modifier',
+    optionalTag: 'Optionnel',
+    companyLabel: 'Nom de l’entreprise *',
+    companyPlaceholder: 'Ex. COMILOG, SOGARA, PME...',
+    nameLabel: 'Votre nom complet *',
+    namePlaceholder: 'Ex. Jean Mbadinga — Responsable QHSE',
+    individualNameLabel: 'Votre nom complet *',
+    individualNamePlaceholder: 'Ex. Marc Ondo',
+    emailLabel: 'E-mail *',
+    emailPlaceholder: 'nom@entreprise.ga',
     phoneLabel: 'Téléphone *',
-    phonePlaceholder: 'Ex. 077203280',
+    phonePlaceholder: 'Ex. 077 20 32 80',
     sectorLabel: 'Secteur d’activité',
     otherSector: 'Autre secteur industriel ou institutionnel',
-    volumeLabel: 'Effectif à former / Taille du site',
+    volumeLabel: 'Effectif / Taille du projet',
     volumes: [
-      'Particulier — Formation initiale QHSE',
       '1 à 10 personnes',
       '11 à 30 personnes',
       'Plus de 30 personnes',
       'Audit / Inspection site complet',
     ],
-    detailsLabel: 'Précisions sur votre besoin, normes ciblées ou calendrier souhaité',
+    individualVolumeLabel: 'Particulier — Formation initiale QHSE',
+    detailsLabel: 'Précisions sur votre besoin',
     detailsPlaceholder:
-      'Ex. Formation initiale QHSE (particulier), Formation SST & ATEX pour 15 techniciens à Port-Gentil, ou accompagnement ISO 45001...',
-    submitPrefix: 'Générer la demande pour',
+      'Ex. Formation SST pour 15 techniciens à Port-Gentil, dates souhaitées, norme ISO visée...',
+    individualDetailsPlaceholder:
+      'Ex. Disponibilités souhaitées, ville de session ou question sur le programme...',
+    submitPrefix: 'Préparer ma demande pour',
     errors: {
-      company: 'Veuillez indiquer la raison sociale de votre entreprise.',
+      company: 'Veuillez indiquer le nom de votre entreprise ou organisation.',
       contactName: 'Veuillez renseigner votre nom complet.',
-      email: 'Adresse e-mail professionnelle invalide.',
-      phone: 'Numéro de téléphone invalide (ex. 077203280).',
+      email: 'Veuillez saisir une adresse e-mail valide.',
+      phone: 'Veuillez saisir un numéro de téléphone valide (ex. 077203280).',
       services:
-        'Sélectionnez au moins un domaine d’expertise ou précisez votre besoin ci-dessous.',
+        'Choisissez au moins une prestation ou sélectionnez « Autre besoin ».',
     },
     confirmation: {
       badgePrefix: 'DOSSIER PRÉPARÉ',
-      titlePrefix: 'Votre demande pour l’agence de',
+      titlePrefix: 'Votre demande pour',
       titleSuffix: 'est prête.',
       description:
-        'Transmettez directement ce récapitulatif structuré vers la direction générale CAHMAC par e-mail ou copiez le dossier pour vos archives internes.',
+        'Envoyez ce récapitulatif en un clic par e-mail à CAHMAC ou copiez-le pour vos archives internes.',
       sendEmail: 'Envoyer par e-mail à CAHMAC',
       copySummary: 'Copier le récapitulatif',
       copied: 'Récapitulatif copié',
       editRequest: 'Modifier la demande',
-      customNeed: 'Demande personnalisée',
+      customNeed: 'Demande personnalisée / Conseil',
       summaryLabels: {
         ref: 'Référence',
+        profile: 'Profil',
         agency: 'Agence cible',
         company: 'Entreprise',
         contact: 'Contact',
@@ -664,7 +719,7 @@ const FR_CONTENT: LocalizedContent = {
         phone: 'Téléphone',
         sector: 'Secteur',
         volume: 'Volume / Effectif',
-        domains: 'Domaines sélectionnés',
+        domains: 'Prestations souhaitées',
         details: 'Précisions',
       },
     },
@@ -1498,65 +1553,93 @@ const EN_CONTENT: LocalizedContent = {
     ],
   },
   quote: {
-    kicker: 'Multi-Agency Quote Request',
-    headline: 'Let’s plan your next QHSE mission or training session.',
+    kicker: 'Quick Quote Request',
+    headline: 'Get your QHSE proposal in 2 simple steps.',
     subtitle:
-      'Select the Gabonese office closest to your site, adjust your expertise areas, and receive a tailored technical proposal.',
-    stepAgency: '1. Target agency',
-    directLine: 'Direct line',
-    stepDomains: '2. Requested expertise & training areas',
+      'Pick your service and nearest office, then share your contact details. Our team prepares your brief with no obligation.',
+    step1Title: 'Your request',
+    step1Subtitle: 'Profile, office, and desired services',
+    step2Title: 'Contact details',
+    step2Subtitle: 'So we can send your tailored quote',
+    stepLabel: 'Step',
+    clientTypeLabel: 'You are',
+    clientTypes: {
+      company: 'Company / Organization',
+      companyHint: 'Team training, audits, ISO, inspections',
+      individual: 'Individual',
+      individualHint: 'Initial QHSE Training',
+    },
+    stepAgency: 'Nearest office',
+    headquartersBadge: 'HQ',
+    directLine: 'Need an immediate answer?',
+    directLineHint: 'Call or email our commercial team directly.',
+    stepDomains: 'What do you need?',
+    individualFocusHint:
+      'Initial QHSE Training is pre-selected for individuals and recent graduates.',
+    showOtherDomains: 'Add another training or service',
+    hideOtherDomains: 'Hide other services',
+    customNeedOption: 'Other need / Request guidance',
     selectedCountSuffix: 'selected',
-    companyLabel: 'Company / Organization / Individual *',
-    companyPlaceholder: 'e.g. Individual, COMILOG, SOGARA, Construction...',
-    nameLabel: 'Full Name & Role *',
-    namePlaceholder: 'e.g. QHSE Manager or Individual',
-    emailLabel: 'Work Email *',
-    emailPlaceholder: 'contact@company.ga',
-    phoneLabel: 'Phone Number *',
-    phonePlaceholder: 'e.g. +241 077203280',
-    sectorLabel: 'Industry Sector',
+    nextStepCta: 'Continue to contact details',
+    backStepCta: 'Back',
+    editSelection: 'Edit',
+    optionalTag: 'Optional',
+    companyLabel: 'Company name *',
+    companyPlaceholder: 'e.g. COMILOG, SOGARA, SME...',
+    nameLabel: 'Full name *',
+    namePlaceholder: 'e.g. John Doe — QHSE Manager',
+    individualNameLabel: 'Full name *',
+    individualNamePlaceholder: 'e.g. Marc Ondo',
+    emailLabel: 'Email *',
+    emailPlaceholder: 'name@company.ga',
+    phoneLabel: 'Phone number *',
+    phonePlaceholder: 'e.g. +241 077 20 32 80',
+    sectorLabel: 'Industry sector',
     otherSector: 'Other industrial or institutional sector',
-    volumeLabel: 'Trainees / Site Scope',
+    volumeLabel: 'Team size / Scope',
     volumes: [
-      'Individual — Initial QHSE Training',
       '1 to 10 participants',
       '11 to 30 participants',
       'Over 30 participants',
       'Full site audit / inspection',
     ],
-    detailsLabel: 'Project scope, target standards, or desired schedule',
+    individualVolumeLabel: 'Individual — Initial QHSE Training',
+    detailsLabel: 'Additional details',
     detailsPlaceholder:
-      'e.g. Initial QHSE Training (individual), First Aid & ATEX training for 15 technicians in Port-Gentil, or ISO 45001 advisory...',
-    submitPrefix: 'Generate quote request for',
+      'e.g. First Aid training for 15 technicians in Port-Gentil, target dates, or ISO scope...',
+    individualDetailsPlaceholder:
+      'e.g. Preferred dates, city, or questions about the program...',
+    submitPrefix: 'Prepare request for',
     errors: {
       company: 'Please enter your company or organization name.',
       contactName: 'Please enter your full name.',
-      email: 'Please enter a valid work email address.',
-      phone: 'Invalid phone number (e.g. 077203280).',
+      email: 'Please enter a valid email address.',
+      phone: 'Please enter a valid phone number (e.g. 077203280).',
       services:
-        'Please select at least one expertise domain or describe your needs below.',
+        'Select at least one service or choose “Other need / Request guidance”.',
     },
     confirmation: {
       badgePrefix: 'DOSSIER READY',
-      titlePrefix: 'Your request for the',
-      titleSuffix: 'agency is ready.',
+      titlePrefix: 'Your request for',
+      titleSuffix: 'is ready.',
       description:
-        'Send this structured brief directly to CAHMAC executive management via email or copy it for your internal records.',
+        'Send this structured summary to CAHMAC via email in one click or copy it for your internal records.',
       sendEmail: 'Send via Email to CAHMAC',
       copySummary: 'Copy Summary',
       copied: 'Summary Copied',
       editRequest: 'Edit Request',
-      customNeed: 'Custom request',
+      customNeed: 'Custom request / Advisory',
       summaryLabels: {
         ref: 'Reference',
-        agency: 'Target agency',
+        profile: 'Profile',
+        agency: 'Target office',
         company: 'Company',
         contact: 'Contact',
         email: 'Email',
         phone: 'Phone',
         sector: 'Sector',
         volume: 'Headcount / Scope',
-        domains: 'Selected domains',
+        domains: 'Requested services',
         details: 'Additional details',
       },
     },
