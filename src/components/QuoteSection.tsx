@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { AgencyLocation, BRAND_INFO, ExpertiseDomain, SectorItem } from '../data/cahmacData';
 import { LocalizedContent } from '../i18n/translations';
+import { submitQuoteRequest } from '../services/adminApi';
 import { BrandNameText } from './BrandNameText';
 
 interface QuoteSectionProps {
@@ -332,6 +333,22 @@ export function QuoteSection({
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const nextRef = `CAHMAC-${new Date().getFullYear()}-${randomCode}`;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Persist quote request to backend (/api/quotes or Supabase) in the background
+    void submitQuoteRequest({
+      refCode: nextRef,
+      clientType,
+      agencyId: activeAgency.id,
+      agencyCity: activeAgency.city,
+      company: isIndividual ? '' : company.trim(),
+      contactName: contactName.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      sector: isIndividual ? '' : selectedSector,
+      volume: isIndividual ? copy.individualVolumeLabel : participants,
+      services: selectedServiceLabels,
+      details: details.trim(),
+    });
 
     if (prefersReducedMotion || !formRef.current) {
       setSubmittedRef(nextRef);

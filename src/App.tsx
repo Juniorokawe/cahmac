@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AgencyLocation } from './data/cahmacData';
+import { AgencyLocation, TeamMember } from './data/cahmacData';
 import { getLocalizedContent, Language, Theme } from './i18n/translations';
+import { fetchPublicTeamMembers } from './services/adminApi';
+import { AdminTeamMember } from './types/admin';
 import { Preloader } from './components/Preloader';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Navbar } from './components/Navbar';
@@ -16,11 +18,18 @@ import { MethodologyPinnedSection } from './components/MethodologyPinnedSection'
 import { AgenciesTrustSection } from './components/AgenciesTrustSection';
 import { QuoteSection } from './components/QuoteSection';
 import { Footer } from './components/Footer';
+import { AdminApp } from './components/admin/AdminApp';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
+  );
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
+
   const [preloaderDone, setPreloaderDone] = useState(false);
+  const [remoteTeam, setRemoteTeam] = useState<AdminTeamMember[] | null>(null);
   const [lang, setLang] = useState<Language>(() => {
     try {
       const saved = localStorage.getItem('cahmac-lang');
@@ -48,6 +57,36 @@ export default function App() {
   );
   const [videoPlaySignal, setVideoPlaySignal] = useState(0);
 
+  const navigate = useCallback((nextPath: string) => {
+    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setPathname(nextPath);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(window.location.pathname || '/');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Load any team overrides managed from /admin when visiting the public site
+  useEffect(() => {
+    if (isAdminRoute) return;
+    let active = true;
+    fetchPublicTeamMembers().then((members) => {
+      if (active && members && members.length > 0) {
+        setRemoteTeam(members);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [isAdminRoute]);
+
   // Sync theme class on <html>
   useEffect(() => {
     const root = document.documentElement;
@@ -63,10 +102,27 @@ export default function App() {
     }
   }, [theme]);
 
-  // Sync language attribute, page title, and active sector label
+  // Sync language attribute, page title, robots meta, and active sector label
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = content.documentTitle;
+    document.documentElement.lang = isAdminRoute ? 'fr' : lang;
+    document.title = isAdminRoute
+      ? 'Administration — CAHMAC'
+      : content.documentTitle;
+
+    let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (isAdminRoute) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow, noarchive');
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+
+    if (isAdminRoute) return;
+
     try {
       localStorage.setItem('cahmac-lang', lang);
     } catch {
@@ -88,7 +144,7 @@ export default function App() {
     ) {
       setSelectedSector(content.sectors.items[0].name);
     }
-  }, [lang, content, selectedSector]);
+  }, [isAdminRoute, lang, content, selectedSector]);
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
@@ -98,10 +154,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isAdminRoute) return;
     const handleResize = () => ScrollTrigger.refresh();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [isAdminRoute]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -131,6 +188,34 @@ export default function App() {
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
+
+  if (isAdminRoute) {
+    return (
+      <AdminApp
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onBackToSite={() => navigate('/')}
+      />
+    );
+  }
+
+  const visionMissionCopy = remoteTeam
+    ? {
+        ...content.visionMission,
+        team: {
+          ...content.visionMission.team,
+          members: remoteTeam.map(
+            (m): TeamMember => ({
+              id: m.id,
+              name: m.name,
+              role: lang === 'en' ? m.roleEn || m.role : m.role,
+              city: m.city,
+              image: m.image,
+            })
+          ),
+        },
+      }
+    : content.visionMission;
 
   return (
     <div className="min-h-screen bg-[#F7FAF8] dark:bg-[#121C17] text-black dark:text-[#F3F7F4] transition-colors duration-300">
@@ -170,7 +255,7 @@ export default function App() {
         />
 
         <VisionMissionSection
-          copy={content.visionMission}
+          copy={visionMissionCopy}
           legalName={content.brand.legalName}
         />
 
