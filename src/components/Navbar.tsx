@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/cahmacData';
 import { Language, LocalizedContent, Theme } from '../i18n/translations';
 import { PreferencesSwitch } from './PreferencesSwitch';
@@ -11,6 +11,7 @@ interface NavbarProps {
   onChangeLang: (lang: Language) => void;
   theme: Theme;
   onToggleTheme: () => void;
+  onRequestQuote: () => void;
 }
 
 export function Navbar({
@@ -20,6 +21,7 @@ export function Navbar({
   onChangeLang,
   theme,
   onToggleTheme,
+  onRequestQuote,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -77,8 +79,20 @@ export function Navbar({
           ))}
         </nav>
 
-        {/* Right Action Group: Always-visible Language + Theme controls */}
-        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+        {/* Right Action Group: Primary CTA + Language + Theme controls */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onRequestQuote();
+            }}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#047857] hover:bg-[#065F46] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] dark:focus-visible:ring-[#10B981]"
+          >
+            <span>{lang === 'fr' ? 'Demander un devis' : 'Get a quote'}</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+
           <PreferencesSwitch
             variant="navbar"
             lang={lang}
@@ -93,12 +107,12 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? navCopy.closeMenu : navCopy.openMenu}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg border border-[#0C1912]/15 dark:border-white/15 text-black dark:text-[#F3F7F4] hover:bg-[#0C1912]/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-[#0C1912]/15 dark:border-white/15 text-black dark:text-[#F3F7F4] hover:bg-[#0C1912]/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
           >
             {mobileOpen ? (
-              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              <X className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             ) : (
-              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -108,7 +122,7 @@ export function Navbar({
       {mobileOpen && (
         <nav
           aria-label="Navigation mobile"
-          className="lg:hidden bg-[#F7FAF8] dark:bg-[#1A2821] border-b border-[#0C1912]/10 dark:border-white/12 px-4 py-4 space-y-1"
+          className="lg:hidden bg-[#F7FAF8] dark:bg-[#1A2821] border-b border-[#0C1912]/10 dark:border-white/12 px-4 py-4 space-y-1 shadow-lg"
         >
           {navCopy.links.map((item) => (
             <a
@@ -120,6 +134,17 @@ export function Navbar({
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onRequestQuote();
+            }}
+            className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#047857] hover:bg-[#065F46] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-base transition-colors cursor-pointer min-h-[46px]"
+          >
+            <span>{lang === 'fr' ? 'Demander un devis' : 'Get a quote'}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </nav>
       )}
     </header>

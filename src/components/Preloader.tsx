@@ -122,7 +122,7 @@ export function Preloader({ copy, legalName, onComplete }: PreloaderProps) {
             />
           </div>
 
-          <div className="mt-3 flex items-center justify-between text-sm text-black dark:text-[#6E8177] font-mono tabular-nums">
+          <div className="mt-3 flex items-center justify-between text-sm text-black dark:text-[#9DB0A5] font-mono tabular-nums">
             <span>{copy.status}</span>
             <span>{String(percent).padStart(3, '0')}%</span>
           </div>

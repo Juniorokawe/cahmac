@@ -39,6 +39,8 @@ export interface CreateQuotePayload {
   volume: string;
   services: string[];
   details: string;
+  website?: string;
+  startedAt?: number;
 }
 
 export interface AdminTeamMember {

@@ -358,7 +358,7 @@ export function AgenciesTrustSection({
                 </p>
 
                 <div className="mt-6 pt-5 border-t border-[#0C1912]/10 dark:border-white/10">
-                  <p className="text-sm font-medium text-black dark:text-[#6E8177] mb-3">
+                  <p className="text-sm font-medium text-black dark:text-[#9DB0A5] mb-3">
                     {copy.zonePriorities}
                   </p>
                   <ul className="space-y-2">

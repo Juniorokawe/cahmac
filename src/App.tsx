@@ -3,6 +3,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AgencyLocation, TeamMember } from './data/cahmacData';
 import { getLocalizedContent, Language, Theme } from './i18n/translations';
+import {
+  CookiePreferences,
+  initializeAnalytics,
+  readStoredCookiePreferences,
+  saveCookiePreferences,
+  trackPageView,
+} from './lib/analytics';
 import { fetchPublicTeamMembers } from './services/adminApi';
 import { AdminTeamMember } from './types/admin';
 import { Preloader } from './components/Preloader';
@@ -19,6 +26,9 @@ import { AgenciesTrustSection } from './components/AgenciesTrustSection';
 import { QuoteSection } from './components/QuoteSection';
 import { Footer } from './components/Footer';
 import { AdminApp } from './components/admin/AdminApp';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { LegalPages } from './components/LegalPages';
+import { NotFoundPage } from './components/NotFoundPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +36,19 @@ export default function App() {
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
   );
-  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const isAdminRoute = normalizedPath === '/admin' || normalizedPath.startsWith('/admin/');
+  const isPrivacyRoute = normalizedPath === '/politique-de-confidentialite';
+  const isTermsRoute = normalizedPath === '/conditions-generales';
+  const isHomeRoute = normalizedPath === '/' || normalizedPath === '/index.html';
+  const isNotFoundRoute = !isAdminRoute && !isPrivacyRoute && !isTermsRoute && !isHomeRoute;
+
+  const [cookiePrefs, setCookiePrefs] = useState<CookiePreferences | null>(() =>
+    typeof window !== 'undefined' ? readStoredCookiePreferences() : null
+  );
+  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? readStoredCookiePreferences() === null : false
+  );
 
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [remoteTeam, setRemoteTeam] = useState<AdminTeamMember[] | null>(null);
@@ -73,9 +95,17 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Initialize analytics only if user already granted consent
+  useEffect(() => {
+    if (cookiePrefs?.analytics && !isAdminRoute) {
+      initializeAnalytics();
+      trackPageView(normalizedPath);
+    }
+  }, [cookiePrefs?.analytics, isAdminRoute, normalizedPath]);
+
   // Load any team overrides managed from /admin when visiting the public site
   useEffect(() => {
-    if (isAdminRoute) return;
+    if (!isHomeRoute) return;
     let active = true;
     fetchPublicTeamMembers().then((members) => {
       if (active && members && members.length > 0) {
@@ -85,7 +115,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [isAdminRoute]);
+  }, [isHomeRoute]);
 
   // Sync theme class on <html>
   useEffect(() => {
@@ -105,18 +135,36 @@ export default function App() {
   // Sync language attribute, page title, robots meta, and active sector label
   useEffect(() => {
     document.documentElement.lang = isAdminRoute ? 'fr' : lang;
-    document.title = isAdminRoute
-      ? 'Administration — CAHMAC'
-      : content.documentTitle;
+    if (isAdminRoute) {
+      document.title = 'Administration — CAHMAC';
+    } else if (isPrivacyRoute) {
+      document.title =
+        lang === 'fr'
+          ? 'Politique de confidentialité — CAHMAC'
+          : 'Privacy Policy — CAHMAC';
+    } else if (isTermsRoute) {
+      document.title =
+        lang === 'fr'
+          ? 'Conditions générales — CAHMAC'
+          : 'Terms & Conditions — CAHMAC';
+    } else if (isNotFoundRoute) {
+      document.title =
+        lang === 'fr' ? 'Page introuvable (404) — CAHMAC' : 'Page not found (404) — CAHMAC';
+    } else {
+      document.title = content.documentTitle;
+    }
 
     let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    if (isAdminRoute) {
+    if (isAdminRoute || isNotFoundRoute) {
       if (!robotsMeta) {
         robotsMeta = document.createElement('meta');
         robotsMeta.setAttribute('name', 'robots');
         document.head.appendChild(robotsMeta);
       }
-      robotsMeta.setAttribute('content', 'noindex, nofollow, noarchive');
+      robotsMeta.setAttribute(
+        'content',
+        isAdminRoute ? 'noindex, nofollow, noarchive' : 'noindex, follow'
+      );
     } else if (robotsMeta) {
       robotsMeta.remove();
     }
@@ -144,7 +192,15 @@ export default function App() {
     ) {
       setSelectedSector(content.sectors.items[0].name);
     }
-  }, [isAdminRoute, lang, content, selectedSector]);
+  }, [
+    isAdminRoute,
+    isPrivacyRoute,
+    isTermsRoute,
+    isNotFoundRoute,
+    lang,
+    content,
+    selectedSector,
+  ]);
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
@@ -189,6 +245,24 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const handleSaveCookieConsent = (analyticsEnabled: boolean) => {
+    const saved = saveCookiePreferences(analyticsEnabled);
+    setCookiePrefs(saved);
+    setCookieBannerOpen(false);
+    if (analyticsEnabled) {
+      trackPageView(normalizedPath);
+    }
+  };
+
+  const navigateToQuote = () => {
+    if (!isHomeRoute) {
+      navigate('/');
+      window.setTimeout(() => scrollToSection('devis'), 180);
+      return;
+    }
+    scrollToSection('devis');
+  };
+
   if (isAdminRoute) {
     return (
       <AdminApp
@@ -196,6 +270,56 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         onBackToSite={() => navigate('/')}
       />
+    );
+  }
+
+  const cookieBannerElement = (
+    <CookieConsentBanner
+      lang={lang}
+      visible={cookieBannerOpen}
+      initialPreferences={cookiePrefs}
+      onAcceptAll={() => handleSaveCookieConsent(true)}
+      onRejectAll={() => handleSaveCookieConsent(false)}
+      onSaveCustom={(analyticsEnabled) => handleSaveCookieConsent(analyticsEnabled)}
+      onOpenPrivacy={() => navigate('/politique-de-confidentialite')}
+      onClose={() => setCookieBannerOpen(false)}
+    />
+  );
+
+  if (isPrivacyRoute || isTermsRoute) {
+    return (
+      <>
+        <LegalPages
+          page={isPrivacyRoute ? 'privacy' : 'terms'}
+          lang={lang}
+          theme={theme}
+          onChangeLang={setLang}
+          onToggleTheme={handleToggleTheme}
+          onBackHome={() => navigate('/')}
+          onRequestQuote={navigateToQuote}
+          onOpenOtherLegal={() =>
+            navigate(isPrivacyRoute ? '/conditions-generales' : '/politique-de-confidentialite')
+          }
+          onManageCookies={() => setCookieBannerOpen(true)}
+        />
+        {cookieBannerElement}
+      </>
+    );
+  }
+
+  if (isNotFoundRoute) {
+    return (
+      <>
+        <NotFoundPage
+          lang={lang}
+          theme={theme}
+          onChangeLang={setLang}
+          onToggleTheme={handleToggleTheme}
+          onBackHome={() => navigate('/')}
+          onRequestQuote={navigateToQuote}
+        />
+        {cookieBannerElement}
+      </>
     );
   }
 
@@ -234,6 +358,7 @@ export default function App() {
         onChangeLang={setLang}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        onRequestQuote={() => scrollToSection('devis')}
       />
 
       <main>
@@ -308,7 +433,12 @@ export default function App() {
         onChangeLang={setLang}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        onOpenPrivacy={() => navigate('/politique-de-confidentialite')}
+        onOpenTerms={() => navigate('/conditions-generales')}
+        onManageCookies={() => setCookieBannerOpen(true)}
       />
+
+      {cookieBannerElement}
     </div>
   );
 }

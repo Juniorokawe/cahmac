@@ -308,7 +308,7 @@ export function ExpertiseCatalogSection({
 
           <div className="relative w-full md:w-72 shrink-0">
             <Search
-              className="w-4 h-4 text-black dark:text-[#6E8177] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-black dark:text-[#9DB0A5] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -317,7 +317,7 @@ export function ExpertiseCatalogSection({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={copy.searchPlaceholder}
               aria-label={copy.searchAria}
-              className="w-full pl-10 pr-4 py-2.5 text-base rounded-xl bg-white dark:bg-[#121C17] border border-[#0C1912]/12 dark:border-white/10 text-black dark:text-[#F3F7F4] placeholder:text-black/60 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 text-base rounded-xl bg-white dark:bg-[#121C17] border border-[#0C1912]/12 dark:border-white/10 text-black dark:text-[#F3F7F4] placeholder:text-black/60 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] transition-colors"
             />
           </div>
         </div>
@@ -569,7 +569,7 @@ export function ExpertiseCatalogSection({
                   >
                     {iso.code}
                   </span>
-                  <span className="font-mono text-sm text-black dark:text-[#6E8177]">
+                  <span className="font-mono text-sm text-black dark:text-[#9DB0A5]">
                     {copy.isoBadge}
                   </span>
                 </div>

@@ -268,7 +268,7 @@ export function VisionMissionSection({ copy, legalName }: VisionMissionSectionPr
                 className="vm-value-card p-6 rounded-xl bg-white dark:bg-[#1D2C24] border border-[#0C1912]/10 dark:border-white/12 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between text-sm font-mono text-black dark:text-[#6E8177] tabular-nums mb-4">
+                  <div className="flex items-center justify-between text-sm font-mono text-black dark:text-[#9DB0A5] tabular-nums mb-4">
                     <span>{copy.valueTag}</span>
                     <span className="text-[#047857] dark:text-[#10B981]">{val.index}</span>
                   </div>

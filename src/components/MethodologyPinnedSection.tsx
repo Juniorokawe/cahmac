@@ -103,7 +103,7 @@ export function MethodologyPinnedSection({ copy }: MethodologyPinnedSectionProps
                           className={`font-mono text-sm tabular-nums ${
                             isActive
                               ? 'text-[#047857] dark:text-[#10B981] font-semibold'
-                              : 'text-black dark:text-[#6E8177]'
+                              : 'text-black dark:text-[#9DB0A5]'
                           }`}
                         >
                           {item.step}

@@ -364,7 +364,7 @@ export function TeamCarousel3D({ copy }: TeamCarousel3DProps) {
             <span className="font-mono text-[#047857] dark:text-[#10B981] tabular-nums">
               {String(safeIndex + 1).padStart(2, '0')}
             </span>
-            <span className="text-black dark:text-[#6E8177]">·</span>
+            <span className="text-black dark:text-[#9DB0A5]">·</span>
             <span className="font-semibold text-black dark:text-[#F3F7F4] truncate max-w-[220px] sm:max-w-xs">
               {activeMember.name}
             </span>

@@ -67,6 +67,18 @@ function mapSupabaseTeamRow(row: Record<string, unknown>): AdminTeamMember {
 export async function submitQuoteRequest(
   payload: CreateQuotePayload
 ): Promise<{ saved: boolean; refCode: string }> {
+  // Client-side honeypot & instant-submit guard before touching Supabase or API
+  if (payload.website && payload.website.trim().length > 0) {
+    return { saved: true, refCode: payload.refCode };
+  }
+  if (
+    typeof payload.startedAt === 'number' &&
+    Date.now() - payload.startedAt >= 0 &&
+    Date.now() - payload.startedAt < 1200
+  ) {
+    return { saved: true, refCode: payload.refCode };
+  }
+
   if (isSupabaseConfigured) {
     const supabase = getSupabaseClient();
     if (supabase) {

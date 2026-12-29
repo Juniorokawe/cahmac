@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { AgencyLocation, BRAND_INFO, ExpertiseDomain, SectorItem } from '../data/cahmacData';
 import { LocalizedContent } from '../i18n/translations';
+import { trackEvent } from '../lib/analytics';
 import { submitQuoteRequest } from '../services/adminApi';
 import { BrandNameText } from './BrandNameText';
 
@@ -72,11 +73,14 @@ export function QuoteSection({
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Anti-spam honeypot field (never visible to real users)
+  const [honeypot, setHoneypot] = useState('');
 
   const formRef = useRef<HTMLFormElement>(null);
   const stepPanelRef = useRef<HTMLDivElement>(null);
   const confirmationRef = useRef<HTMLDivElement>(null);
   const copyBtnRef = useRef<HTMLButtonElement>(null);
+  const formStartedAtRef = useRef<number>(Date.now());
   const hasReturnedFromConfirmRef = useRef(false);
   const hasMountedStepRef = useRef(false);
 
@@ -334,7 +338,7 @@ export function QuoteSection({
     const nextRef = `CAHMAC-${new Date().getFullYear()}-${randomCode}`;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Persist quote request to backend (/api/quotes or Supabase) in the background
+    // Persist quote request to backend (/api/quotes or Supabase) with anti-spam guards
     void submitQuoteRequest({
       refCode: nextRef,
       clientType,
@@ -348,6 +352,13 @@ export function QuoteSection({
       volume: isIndividual ? copy.individualVolumeLabel : participants,
       services: selectedServiceLabels,
       details: details.trim(),
+      website: honeypot,
+      startedAt: formStartedAtRef.current,
+    });
+
+    trackEvent('quote_submitted', {
+      client_type: clientType,
+      agency: activeAgency.id,
     });
 
     if (prefersReducedMotion || !formRef.current) {
@@ -597,8 +608,24 @@ export function QuoteSection({
                 ref={formRef}
                 onSubmit={handleSubmit}
                 noValidate
-                className="p-6 sm:p-8 rounded-xl bg-white dark:bg-[#121C17] border border-[#0C1912]/10 dark:border-white/10"
+                className="relative p-6 sm:p-8 rounded-xl bg-white dark:bg-[#121C17] border border-[#0C1912]/10 dark:border-white/10"
               >
+                {/* Invisible anti-spam honeypot field */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+                >
+                  <label htmlFor="quote-website">Website</label>
+                  <input
+                    id="quote-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
                 {/* Compact Header Progress Bar */}
                 <div className="mb-6">
                   <div className="flex items-center justify-between text-sm mb-2">
@@ -719,7 +746,7 @@ export function QuoteSection({
                                     className={`w-3.5 h-3.5 shrink-0 ${
                                       isActive
                                         ? 'text-[#047857] dark:text-[#10B981]'
-                                        : 'text-black/50 dark:text-[#6E8177]'
+                                        : 'text-black/50 dark:text-[#9DB0A5]'
                                     }`}
                                     aria-hidden="true"
                                   />
@@ -905,7 +932,7 @@ export function QuoteSection({
                       <button
                         type="button"
                         onClick={handleGoToStep2}
-                        className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#059669] hover:bg-[#047857] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-base transition-colors cursor-pointer min-h-[48px]"
+                        className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#047857] hover:bg-[#065F46] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-base transition-colors cursor-pointer min-h-[48px]"
                       >
                         <span>{copy.nextStepCta}</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -973,7 +1000,7 @@ export function QuoteSection({
                                 }
                               }}
                               placeholder={copy.companyPlaceholder}
-                              className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
+                              className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
                             />
                             {errors.company && (
                               <p
@@ -1007,7 +1034,7 @@ export function QuoteSection({
                             placeholder={
                               isIndividual ? copy.individualNamePlaceholder : copy.namePlaceholder
                             }
-                            className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
+                            className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
                           />
                           {errors.contactName && (
                             <p
@@ -1038,7 +1065,7 @@ export function QuoteSection({
                               }
                             }}
                             placeholder={copy.emailPlaceholder}
-                            className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
+                            className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
                           />
                           {errors.email && (
                             <p
@@ -1070,7 +1097,7 @@ export function QuoteSection({
                               }
                             }}
                             placeholder={copy.phonePlaceholder}
-                            className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] font-mono tabular-nums min-h-[44px]"
+                            className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] font-mono tabular-nums min-h-[44px]"
                           />
                           {errors.phone && (
                             <p
@@ -1138,7 +1165,7 @@ export function QuoteSection({
                           >
                             {copy.detailsLabel}
                           </label>
-                          <span className="text-xs text-black/60 dark:text-[#6E8177]">
+                          <span className="text-xs text-black/60 dark:text-[#9DB0A5]">
                             {copy.optionalTag}
                           </span>
                         </div>
@@ -1152,7 +1179,7 @@ export function QuoteSection({
                               ? copy.individualDetailsPlaceholder
                               : copy.detailsPlaceholder
                           }
-                          className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981]"
+                          className="w-full px-3.5 py-2.5 text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/50 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981]"
                         />
                       </div>
 
@@ -1169,7 +1196,7 @@ export function QuoteSection({
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#059669] hover:bg-[#047857] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-base transition-colors cursor-pointer disabled:opacity-75 min-h-[48px]"
+                          className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#047857] hover:bg-[#065F46] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-base transition-colors cursor-pointer disabled:opacity-75 min-h-[48px]"
                         >
                           <Send className="w-4 h-4" aria-hidden="true" />
                           <span>

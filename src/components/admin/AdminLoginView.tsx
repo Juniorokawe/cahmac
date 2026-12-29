@@ -201,7 +201,7 @@ export function AdminLoginView({
                       if (error) setError(null);
                     }}
                     placeholder="managergeneral.cahmac@gmail.com"
-                    className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
                   />
                 </div>
 
@@ -223,7 +223,7 @@ export function AdminLoginView({
                         if (error) setError(null);
                       }}
                       placeholder="••••••••••••"
-                      className="w-full pl-3.5 pr-11 py-2.5 text-sm sm:text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
+                      className="w-full pl-3.5 pr-11 py-2.5 text-sm sm:text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
                     />
                     <button
                       type="button"
@@ -260,7 +260,7 @@ export function AdminLoginView({
                         if (error) setError(null);
                       }}
                       placeholder="••••••••••••"
-                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg bg-[#F7FAF8] dark:bg-[#1A2821] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[44px]"
                     />
                   </div>
                 )}
@@ -292,7 +292,7 @@ export function AdminLoginView({
               </form>
             )}
 
-            <div className="mt-6 pt-5 border-t border-[#0C1912]/10 dark:border-white/10 flex items-center justify-between text-xs text-black/60 dark:text-[#6E8177]">
+            <div className="mt-6 pt-5 border-t border-[#0C1912]/10 dark:border-white/10 flex items-center justify-between text-xs text-black/60 dark:text-[#9DB0A5]">
               <span>Accès : /admin</span>
               <span>
                 {status.backend === 'supabase'

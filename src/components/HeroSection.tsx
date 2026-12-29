@@ -330,6 +330,7 @@ export function HeroSection({
                 <ResilientImage
                   src={slide.src}
                   alt={idx === 0 ? copy.heroImageAlt : slide.label}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
                   className={`w-full h-full ${getRealImageObjectClass(slide.src)} opacity-85 dark:opacity-65`}
                   fallbackLabel="CAHMAC · Industrial Engineering & QHSE"
                 />
@@ -411,7 +412,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={onRequestQuote}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#059669] hover:bg-[#047857] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-base transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:focus-visible:ring-[#10B981]"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#047857] hover:bg-[#065F46] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#06110B] font-semibold text-base transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] dark:focus-visible:ring-[#10B981]"
             >
               <span>{copy.ctaPrimary}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -461,7 +462,7 @@ export function HeroSection({
                   className="flex items-baseline justify-between gap-4 text-base text-black dark:text-[#F3F7F4]"
                 >
                   <span className="font-medium">{pillar}</span>
-                  <span className="font-mono text-sm text-black dark:text-[#6E8177] tabular-nums">
+                  <span className="font-mono text-sm text-black/70 dark:text-[#A2B3AA] tabular-nums">
                     0{idx + 1}
                   </span>
                 </li>

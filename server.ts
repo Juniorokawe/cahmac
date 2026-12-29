@@ -104,6 +104,24 @@ function resetRateLimit(ip: string): void {
   authAttempts.delete(ip);
 }
 
+// Separate in-memory rate limiter for public quote form submissions (anti-spam)
+const quoteAttempts = new Map<string, { count: number; resetAt: number }>();
+const MAX_QUOTE_ATTEMPTS = 10;
+
+function checkQuoteRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = quoteAttempts.get(ip);
+  if (!entry || now > entry.resetAt) {
+    quoteAttempts.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= MAX_QUOTE_ATTEMPTS) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
+
 function getClientIp(req: Request): string {
   const forwarded = req.headers['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.length > 0) {
@@ -272,9 +290,33 @@ function createApiRouter(): express.Router {
     next();
   });
 
-  // Public: Submit a quote request from the website
+  // Public: Submit a quote request from the website (with rate limit + anti-spam)
   router.post('/quotes', (req, res) => {
+    const ip = getClientIp(req);
+    if (!checkQuoteRateLimit(ip)) {
+      res.status(429).json({
+        error: 'Trop de demandes envoyées depuis cette connexion. Veuillez réessayer plus tard.',
+      });
+      return;
+    }
+
     const body = (req.body || {}) as Record<string, unknown>;
+
+    // Silent honeypot rejection for bots
+    if (typeof body.website === 'string' && body.website.trim().length > 0) {
+      res.status(200).json({ ok: true, refCode: 'CAHMAC-OK' });
+      return;
+    }
+
+    // Timing check: reject instant automated submissions (< 1.2s)
+    if (typeof body.startedAt === 'number' && Number.isFinite(body.startedAt)) {
+      const elapsed = Date.now() - body.startedAt;
+      if (elapsed >= 0 && elapsed < 1200) {
+        res.status(200).json({ ok: true, refCode: 'CAHMAC-OK' });
+        return;
+      }
+    }
+
     const clientType = body.clientType === 'individual' ? 'individual' : 'company';
     const agencyIdRaw = cleanText(body.agencyId, 32) as AgencyId;
     const agencyId: AgencyId = VALID_AGENCIES.has(agencyIdRaw) ? agencyIdRaw : 'libreville';
@@ -616,10 +658,25 @@ async function startServer(): Promise<void> {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '100kb' }));
 
-  // Prevent search engine indexing of /admin
+  // Enforce HTTPS behind proxy in production + baseline security headers
   app.use((req, res, next) => {
+    const host = (req.headers.host || '').toLowerCase();
+    const isLocalHost =
+      host.startsWith('localhost') || host.startsWith('127.0.0.1') || host.startsWith('[::1]');
+    const proto = req.headers['x-forwarded-proto'];
+    if (IS_PROD && !isLocalHost && proto === 'http') {
+      res.redirect(301, `https://${req.headers.host}${req.originalUrl}`);
+      return;
+    }
+
+    res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+
     if (req.path === '/admin' || req.path.startsWith('/admin/')) {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      res.setHeader('Cache-Control', 'no-store');
     }
     next();
   });

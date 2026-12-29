@@ -12,6 +12,9 @@ interface FooterProps {
   onChangeLang: (lang: Language) => void;
   theme: Theme;
   onToggleTheme: () => void;
+  onOpenPrivacy: () => void;
+  onOpenTerms: () => void;
+  onManageCookies: () => void;
 }
 
 export function Footer({
@@ -23,6 +26,9 @@ export function Footer({
   onChangeLang,
   theme,
   onToggleTheme,
+  onOpenPrivacy,
+  onOpenTerms,
+  onManageCookies,
 }: FooterProps) {
   return (
     <footer className="bg-[#E6EFE9] dark:bg-[#0F1713] border-t border-[#0C1912]/10 dark:border-white/12 py-10 sm:py-12 transition-colors duration-300">
@@ -88,33 +94,75 @@ export function Footer({
               <p className="text-black dark:text-[#F3F7F4] font-medium">
                 {brandCopy.headquarters}
               </p>
-              <p className="font-mono tabular-nums">{BRAND_INFO.phones.join(' · ')}</p>
+              <p className="font-mono tabular-nums flex flex-wrap gap-x-2 gap-y-1">
+                {BRAND_INFO.phones.map((num, idx) => (
+                  <span key={num} className="inline-flex items-center gap-2">
+                    <a
+                      href={`tel:${num}`}
+                      className="hover:text-[#047857] dark:hover:text-[#34D399] transition-colors"
+                    >
+                      {num}
+                    </a>
+                    {idx < BRAND_INFO.phones.length - 1 && (
+                      <span aria-hidden="true" className="text-black/40 dark:text-white/30">
+                        ·
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </p>
               {BRAND_INFO.emails.map((mail) => (
                 <p key={mail}>
                   <a
                     href={`mailto:${mail}`}
-                    className="hover:text-[#047857] dark:hover:text-[#10B981] transition-colors"
+                    className="hover:text-[#047857] dark:hover:text-[#34D399] transition-colors break-all"
                   >
                     {mail}
                   </a>
                 </p>
               ))}
-              <p className="pt-2 text-sm text-black dark:text-[#6E8177]">
+              <p className="pt-2 text-sm text-black/80 dark:text-[#A2B3AA]">
                 {copy.locationsLabel} : {AGENCIES.map((a) => a.city).join(' · ')}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-black dark:text-[#6E8177]">
-          <p>
-            © {new Date().getFullYear()}{' '}
-            <span className="uppercase italic">{brandCopy.legalName}</span> (
-            <span className="uppercase italic">{BRAND_INFO.shortName}</span>). {copy.rights}
-          </p>
-          <p>
-            <BrandNameText text={copy.accreditationLine} />
-          </p>
+        <div className="pt-6 flex flex-col gap-4 text-sm text-black/80 dark:text-[#A2B3AA]">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2">
+            <button
+              type="button"
+              onClick={onOpenPrivacy}
+              className="hover:text-[#047857] dark:hover:text-[#34D399] underline-offset-4 hover:underline transition-colors cursor-pointer"
+            >
+              {lang === 'fr' ? 'Politique de confidentialité' : 'Privacy Policy'}
+            </button>
+            <button
+              type="button"
+              onClick={onOpenTerms}
+              className="hover:text-[#047857] dark:hover:text-[#34D399] underline-offset-4 hover:underline transition-colors cursor-pointer"
+            >
+              {lang === 'fr' ? 'Conditions générales' : 'Terms & Conditions'}
+            </button>
+            <button
+              type="button"
+              onClick={onManageCookies}
+              className="hover:text-[#047857] dark:hover:text-[#34D399] underline-offset-4 hover:underline transition-colors cursor-pointer"
+            >
+              {lang === 'fr' ? 'Gérer les cookies' : 'Cookie preferences'}
+            </button>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="text-center sm:text-left">
+              © {new Date().getFullYear()}{' '}
+              <span className="uppercase italic">{brandCopy.legalName}</span> (
+              <span className="uppercase italic">{BRAND_INFO.shortName}</span>). {copy.rights}
+            </p>
+            <p className="text-center sm:text-right">
+              <BrandNameText text={copy.accreditationLine} />
+            </p>
+          </div>
         </div>
       </div>
     </footer>

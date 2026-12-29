@@ -1130,7 +1130,7 @@ export function AdminApp({ theme, onToggleTheme, onBackToSite }: AdminAppProps) 
                 <div className="flex flex-col lg:flex-row lg:items-center gap-3">
                   <div className="relative flex-1 min-w-0">
                     <Search
-                      className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black/45 dark:text-[#6E8177]"
+                      className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black/45 dark:text-[#9DB0A5]"
                       aria-hidden="true"
                     />
                     <input
@@ -1138,7 +1138,7 @@ export function AdminApp({ theme, onToggleTheme, onBackToSite }: AdminAppProps) 
                       value={quoteSearch}
                       onChange={(e) => setQuoteSearch(e.target.value)}
                       placeholder="Rechercher (référence, contact, société, e-mail, service...)"
-                      className="w-full pl-9 pr-3.5 py-2 text-sm rounded-lg bg-[#F7FAF8] dark:bg-[#18241E] border border-[#0C1912]/12 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[40px]"
+                      className="w-full pl-9 pr-3.5 py-2 text-sm rounded-lg bg-[#F7FAF8] dark:bg-[#18241E] border border-[#0C1912]/12 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[40px]"
                     />
                   </div>
 
@@ -1299,7 +1299,7 @@ export function AdminApp({ theme, onToggleTheme, onBackToSite }: AdminAppProps) 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1 min-w-0">
                   <div className="relative flex-1 min-w-0 max-w-md">
                     <Search
-                      className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black/45 dark:text-[#6E8177]"
+                      className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black/45 dark:text-[#9DB0A5]"
                       aria-hidden="true"
                     />
                     <input
@@ -1307,7 +1307,7 @@ export function AdminApp({ theme, onToggleTheme, onBackToSite }: AdminAppProps) 
                       value={teamSearch}
                       onChange={(e) => setTeamSearch(e.target.value)}
                       placeholder="Rechercher un membre..."
-                      className="w-full pl-9 pr-3.5 py-2 text-sm rounded-lg bg-[#F7FAF8] dark:bg-[#18241E] border border-[#0C1912]/12 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[40px]"
+                      className="w-full pl-9 pr-3.5 py-2 text-sm rounded-lg bg-[#F7FAF8] dark:bg-[#18241E] border border-[#0C1912]/12 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] min-h-[40px]"
                     />
                   </div>
 
@@ -1938,11 +1938,11 @@ export function AdminApp({ theme, onToggleTheme, onBackToSite }: AdminAppProps) 
                     value={draftNotes}
                     onChange={(e) => setDraftNotes(e.target.value)}
                     placeholder="Suivi commercial, référence de devis, date de relance..."
-                    className="w-full px-3 py-2.5 text-sm rounded-lg bg-[#F7FAF8] dark:bg-[#18241E] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#6E8177] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981]"
+                    className="w-full px-3 py-2.5 text-sm rounded-lg bg-[#F7FAF8] dark:bg-[#18241E] border border-[#0C1912]/15 dark:border-white/12 text-black dark:text-[#F3F7F4] placeholder:text-black/45 dark:placeholder:text-[#9DB0A5] focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981]"
                   />
                 </div>
 
-                <div className="text-[11px] text-black/55 dark:text-[#6E8177] font-mono tabular-nums">
+                <div className="text-[11px] text-black/55 dark:text-[#9DB0A5] font-mono tabular-nums">
                   Reçue le {formatDateTime(selectedQuote.createdAt)} · Mise à jour le{' '}
                   {formatDateTime(selectedQuote.updatedAt)}
                 </div>

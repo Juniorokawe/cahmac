@@ -265,7 +265,7 @@ export function SectorsParallaxSection({
                     className={`w-4 h-4 shrink-0 transition-transform ${
                       isActive
                         ? 'text-[#047857] dark:text-[#10B981] translate-x-0.5'
-                        : 'text-black dark:text-[#6E8177]'
+                        : 'text-black dark:text-[#9DB0A5]'
                     }`}
                     aria-hidden="true"
                   />
